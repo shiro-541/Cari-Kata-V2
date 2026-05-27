@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademia: 40 Sektor Pengetahuan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-effects"></div>
+    <div class="app-wrapper">
+        
+        <div id="main-menu" class="screen">
+            <div class="menu-box animate-pop">
+                <h1 class="glow-text">AKADEMIA</h1>
+
+                <p>Jelajahi labirin aksara dan selesaikan setiap modul untuk membuka cakrawala baru. Gunakan fokus untuk menaklukkan setiap sektor.</p>
+                <button class="btn-cyber" onclick="showScreen('level-menu')">MEMULAI EKSPEDISI</button>
+            </div>
+        </div>
+
+        <div id="level-menu" class="screen hidden">
+            <div class="level-box">
+                <div class="level-header">
+                    <button class="btn-back-cyber" onclick="showScreen('main-menu')">&larr; MENU UTAMA</button>
+                    <h2 class="header-title">LEVEL</h2>
+                    <div style="width: 80px;"></div>
+                </div>
+                <div id="level-grid" class="level-grid"></div>
+            </div>
+        </div>
+
+        <div id="game-play" class="screen hidden">
+            <div class="game-container">
+                <header>
+                    <div class="header-buttons">
+                        <button class="btn-back-cyber" onclick="showScreen('level-menu')">&larr; DAFTAR</button>
+                        <button class="btn-action-cyber" onclick="reshuffleGrid()">🌀 ACAK ULANG</button>
+                    </div>
+                    <div class="header-info">
+                        <h2 id="game-theme">MODUL: LOADING...</h2>
+                        <div class="level-indicator">SEKTOR <span id="current-level">1</span></div>
+                    </div>
+                    <button id="audio-toggle" class="btn-audio-cyber" onclick="toggleAudio()">🔊 AUDIO ON</button>
+                </header>
+
+                <div class="main-content">
+                    <div id="word-grid" class="grid-container"></div>
+                    <div class="word-list-container">
+                        <h3>ISTILAH TERDETEKSI</h3>
+                        <ul id="word-list"></ul>
+                    </div>
+                </div>
+
+                <footer class="game-footer">
+                    <button id="next-btn" class="hidden btn-cyber" onclick="nextLevel()">BUKA MODUL LANJUTAN &rarr;</button>
+                </footer>
+            </div>
+        </div>
+
+        <div class="global-credit">CREATED BY SHIRO 2026</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
